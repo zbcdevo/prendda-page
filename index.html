@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prendda - Wishlists for the people you love</title>
+<meta name="description" content="Keep your own wishlist and plan gifts for the people you love, with occasions, budgets and reminders. Works offline, with no ads and no tracking." />
+<meta name="theme-color" content="#c8382b" />
+<link rel="canonical" href="https://prendda.zabbalabs.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Prendda" />
+<meta property="og:title" content="Prendda: wishlists for the people you love" />
+<meta property="og:description" content="Keep your own wishlist and plan gifts for the people you love, with occasions, budgets and reminders." />
+<meta property="og:url" content="https://prendda.zabbalabs.com/" />
+<meta property="og:image" content="https://prendda.zabbalabs.com/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Prendda, wishlists for the people you love: a gift tag with a red letter P" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/SourceSerif4-SemiBold.woff2" crossorigin />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Prendda",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Android",
+  "description": "A gift planner and wishlist app that works offline.",
+  "url": "https://prendda.zabbalabs.com/",
+  "publisher": { "@type": "Organization", "name": "Zabba Labs", "url": "https://zabbalabs.com" }
+}
+</script>
+<script>document.documentElement.className += ' js';</script>
+<style>
+  @font-face { font-family: 'Source Serif 4'; src: url(assets/fonts/SourceSerif4-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Figtree'; src: url(assets/fonts/Figtree-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Figtree'; src: url(assets/fonts/Figtree-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+  :root {
+    color-scheme: light;
+    --bg: #fdfbf7;
+    --bg2: #ffffff;
+    --tint: #f4ecd8;
+    --accent: #c8382b;
+    --accent2: #8c1e18;
+    --craft: #9a6a3e;
+    --gold: #c59a43;
+    --text: #2b1d1b;
+    --text2: #6b5652;
+    --border: #eae1d1;
+    --stitch: #cdb9a5;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(43, 29, 27, 0.09);
+    --shadow-lg: 0 24px 60px rgba(43, 29, 27, 0.2);
+    --font-head: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent2); text-underline-offset: 2px; }
+  p, li { color: var(--text2); font-size: 16px; }
+  :focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; border-radius: 6px; }
+  .sprite { position: absolute; }
+  .i { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent2); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 200; }
+  .skip:focus { left: 8px; }
+
+  /* Header */
+  .navbar { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(253, 251, 247, 0.86); border-bottom: 1px solid var(--border); }
+  .nav-container { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 4px 14px rgba(200, 56, 43, 0.3); }
+  .brand .name { font-family: var(--font-head); font-size: 24px; font-weight: 600; letter-spacing: -0.3px; }
+  .nav-links { display: flex; gap: 22px; align-items: center; }
+  .nav-links a { color: var(--text2); text-decoration: none; font-size: 15px; font-weight: 600; transition: color .2s; padding: 6px 0; }
+  .nav-links a:hover { color: var(--accent); }
+  @media (max-width: 860px) { .nav-links .sec { display: none; } .nav-links { gap: 16px; } }
+  @media (max-width: 400px) { .container { padding: 0 16px; } .brand .name { font-size: 20px; } .brand img { width: 32px; height: 32px; } .nav-links { gap: 12px; } .nav-links a { font-size: 14px; } }
+
+  /* Buttons */
+  .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-size: 15.5px; font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn .i { width: 21px; height: 21px; }
+  .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 8px 22px rgba(200, 56, 43, 0.32); }
+  .btn.primary:hover { background: #b43026; box-shadow: 0 12px 28px rgba(200, 56, 43, 0.42); }
+  .btn.secondary { background: var(--bg2); color: var(--accent2); border-color: var(--stitch); }
+  .btn.secondary:hover { box-shadow: var(--shadow); }
+  .btn.bmc { background: #ffdd00; color: #111; border-color: rgba(0, 0, 0, 0.08); }
+  .btn.bmc:hover { background: #ffe94d; }
+
+  /* Twine across the top, as in the app */
+  .twine { display: block; width: 100%; height: 46px; }
+  .twine path { fill: none; stroke: #b98f63; stroke-width: 2.5; }
+
+  /* Hero */
+  .hero { position: relative; padding: 0 0 72px; overflow-x: clip; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-top: 28px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--tint); border: 1px solid #e3d5b6; color: var(--accent2); margin-bottom: 20px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(200, 56, 43, .5); } 70% { box-shadow: 0 0 0 9px rgba(200, 56, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(200, 56, 43, 0); } }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; color: var(--text); }
+  h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.08; letter-spacing: -1px; margin: 0 0 18px; }
+  h1 .hl { color: var(--accent); }
+  .lead { font-size: 18.5px; max-width: 540px; margin: 0 0 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .chips li { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; }
+  .chips .i { width: 19px; height: 19px; color: var(--accent); }
+  .hero-visual { display: flex; justify-content: center; position: relative; }
+  .hero-visual::before { content: ""; position: absolute; width: min(460px, 92vw); aspect-ratio: 1; border-radius: 50%; background: var(--tint); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .hero-card { position: relative; width: min(310px, 68vw); border-radius: 30px; overflow: hidden; box-shadow: var(--shadow-lg); border: 7px solid #fff; transform: rotate(3deg); animation: float 7s ease-in-out infinite; background: var(--bg); }
+  @keyframes float { 0%, 100% { transform: rotate(3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-12px); } }
+  @media (max-width: 900px) {
+    .hero { padding-bottom: 48px; }
+    .hero-grid { grid-template-columns: 1fr; text-align: center; padding-top: 12px; }
+    .lead { margin-left: auto; margin-right: auto; }
+    .btn-group, .chips { justify-content: center; }
+  }
+
+  /* Sections */
+  section.block { padding: 60px 0; scroll-margin-top: 70px; }
+  .head { text-align: center; max-width: 640px; margin: 0 auto 38px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent2); margin: 0 0 8px; }
+  h2 { font-size: clamp(29px, 3.6vw, 41px); line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 10px; }
+  .head h2 { display: inline-block; padding-bottom: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C30 1 60 2 95 4 S165 7 199 3' fill='none' stroke='%23e39a92' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") bottom / 100% 8px no-repeat; }
+  .head p:last-child { margin: 0; font-size: 17px; }
+
+  /* Cards, stitched like the app's */
+  .card { position: relative; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 26px; transition: transform .25s ease, box-shadow .25s ease; }
+  .card::after { content: ""; position: absolute; inset: 7px; border: 1.5px dashed var(--stitch); border-radius: 12px; pointer-events: none; opacity: .75; }
+  .card.hov:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .grid.g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .grid.g3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid, .grid.g3 { grid-template-columns: 1fr; } }
+  .icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #f9e3e0; color: var(--accent); margin-bottom: 14px; }
+  .icon.warm { background: var(--tint); color: var(--accent2); }
+  .card h3 { font-size: 20px; line-height: 1.3; margin: 0 0 6px; }
+  .card p { font-size: 15.5px; margin: 0; line-height: 1.55; }
+
+  /* Carousel */
+  .carousel { position: relative; }
+  .track { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 12px max(24px, calc(50% - 150px)) 90px; scrollbar-width: none; position: relative; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline-offset: -4px; }
+  .slide { flex: 0 0 min(300px, 74vw); scroll-snap-align: center; border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--bg); border: 6px solid #fff; }
+  .slide img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+  .car-ui { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: -60px; position: relative; }
+  .car-btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--stitch); background: #fff; color: var(--accent2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, color .2s; }
+  .car-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .dots { display: flex; }
+  .dot { width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .dot::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: #c9b39d; transition: width .25s, background .25s; }
+  .dot[aria-current="true"]::before { background: var(--accent); width: 20px; }
+  .car-caption { text-align: center; margin: 14px 24px 0; font-weight: 600; color: var(--text); min-height: 1.65em; }
+
+  /* Questions */
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq details { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 22px; font-weight: 600; font-size: 17px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .i { color: var(--accent); transition: transform .2s; }
+  .faq details[open] summary .i { transform: rotate(180deg); }
+  .faq details p { margin: 0; padding: 0 22px 19px; }
+
+  /* Callouts */
+  .callout { text-align: center; padding: 46px 30px; max-width: 760px; margin: 0 auto; }
+  .callout h2 { font-size: clamp(26px, 3.2vw, 34px); }
+  .callout p { max-width: 520px; margin: 0 auto 22px; }
+  .callout p.eyebrow { margin-bottom: 8px; }
+  .callout .btn-group { justify-content: center; position: relative; z-index: 1; }
+  .callout .small { margin: 18px auto 0; font-size: 14.5px; position: relative; z-index: 1; }
+  .callout.support { background: #fbf3dc; border-color: #ecdcae; }
+
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html, .track { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-card, .pulse { animation: none; }
+    .btn:hover, .card.hov:hover { transform: none; }
+  }
+
+  /* Footer */
+  footer { margin-top: 40px; padding: 34px 0 44px; text-align: center; font-size: 14.5px; color: var(--text2); line-height: 2; background: var(--tint); border-top: 1px solid var(--border); }
+  footer a { color: var(--accent2); }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-photo_library" viewBox="0 -960 960 960"><path d="M360-400h400L622-580l-92 120-62-80-108 140Zm-40 160q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-560h80v560h560v80H160Zm160-720v480-480Z"/></symbol>
+    <symbol id="i-feedback" viewBox="0 -960 960 960"><path d="M480-360q17 0 28.5-11.5T520-400q0-17-11.5-28.5T480-440q-17 0-28.5 11.5T440-400q0 17 11.5 28.5T480-360Zm-40-160h80v-240h-80v240ZM80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 -960 960 960"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></symbol>
+    <symbol id="i-wifi_off" viewBox="0 -960 960 960"><path d="M790-56 414-434q-47 11-87.5 33T254-346l-84-86q32-32 69-56t79-42l-90-90q-41 21-76.5 46.5T84-516L0-602q32-32 66.5-57.5T140-708l-84-84 56-56 736 736-58 56Zm-381-93.5Q380-179 380-220q0-42 29-71t71-29q42 0 71 29t29 71q0 41-29 70.5T480-120q-42 0-71-29.5ZM716-358l-29-29-29-29-144-144q81 8 151.5 41T790-432l-74 74Zm160-158q-77-77-178.5-120.5T480-680q-21 0-40.5 1.5T400-674L298-776q44-12 89.5-18t92.5-6q142 0 265 53t215 145l-84 86Z"/></symbol>
+    <symbol id="i-security" viewBox="0 -960 960 960"><path d="M480-80q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q97-30 162-118.5T718-480H480v-315l-240 90v207q0 7 2 18h238v316Z"/></symbol>
+    <symbol id="i-translate" viewBox="0 -960 960 960"><path d="m476-80 182-480h84L924-80h-84l-43-122H603L560-80h-84ZM160-200l-56-56 202-202q-35-35-63.5-80T190-640h84q20 39 40 68t48 58q33-33 68.5-92.5T484-720H40v-80h280v-80h80v80h280v80H564q-21 72-63 148t-83 116l96 98-30 82-122-125-202 201Zm468-72h144l-72-204-72 204Z"/></symbol>
+    <symbol id="i-chevron_left" viewBox="0 -960 960 960"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></symbol>
+    <symbol id="i-chevron_right" viewBox="0 -960 960 960"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></symbol>
+    <symbol id="i-family_restroom" viewBox="0 -960 960 960"><path d="M720-720q-33 0-56.5-23.5T640-800q0-33 23.5-56.5T720-880q33 0 56.5 23.5T800-800q0 33-23.5 56.5T720-720ZM680-80v-320q0-40-20.5-72T607-522l35-103q8-25 29.5-40t48.5-15q27 0 48.5 15t29.5 40l102 305H800v240H680ZM457.5-517.5Q440-535 440-560t17.5-42.5Q475-620 500-620t42.5 17.5Q560-585 560-560t-17.5 42.5Q525-500 500-500t-42.5-17.5ZM220-720q-33 0-56.5-23.5T140-800q0-33 23.5-56.5T220-880q33 0 56.5 23.5T300-800q0 33-23.5 56.5T220-720ZM140-80v-280H80v-240q0-33 23.5-56.5T160-680h120q33 0 56.5 23.5T360-600v240h-60v280H140Zm300 0v-160h-40v-160q0-25 17.5-42.5T460-460h80q25 0 42.5 17.5T600-400v160h-40v160H440Z"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 -960 960 960"><path d="M423.5-103.5Q400-127 400-160h160q0 33-23.5 56.5T480-80q-33 0-56.5-23.5ZM320-200v-80h320v80H320Zm10-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T700-580q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 54 24.5 101t69.5 79Zm126 0Z"/></symbol>
+    <symbol id="i-savings" viewBox="0 -960 960 960"><path d="M668.5-531.5Q680-543 680-560t-11.5-28.5Q657-600 640-600t-28.5 11.5Q600-577 600-560t11.5 28.5Q623-520 640-520t28.5-11.5ZM320-600h200v-80H320v80ZM180-120q-34-114-67-227.5T80-580q0-92 64-156t156-64h200q29-38 70.5-59t89.5-21q25 0 42.5 17.5T720-820q0 6-1.5 12t-3.5 11q-4 11-7.5 22.5T702-751l91 91h87v279l-113 37-67 224H480v-80h-80v80H180Zm60-80h80v-80h240v80h80l62-206 98-33v-141h-40L620-720q0-20 2.5-38.5T630-796q-29 8-51 27.5T547-720H300q-58 0-99 41t-41 99q0 98 27 191.5T240-200Zm240-298Z"/></symbol>
+    <symbol id="i-redeem" viewBox="0 -960 960 960"><path d="M160-280v80h640v-80H160Zm0-440h88q-5-9-6.5-19t-1.5-21q0-50 35-85t85-35q30 0 55.5 15.5T460-826l20 26 20-26q18-24 44-39t56-15q50 0 85 35t35 85q0 11-1.5 21t-6.5 19h88q33 0 56.5 23.5T880-640v440q0 33-23.5 56.5T800-120H160q-33 0-56.5-23.5T80-200v-440q0-33 23.5-56.5T160-720Zm0 320h640v-240H596l84 114-64 46-136-184-136 184-64-46 82-114H160v240Zm228.5-331.5Q400-743 400-760t-11.5-28.5Q377-800 360-800t-28.5 11.5Q320-777 320-760t11.5 28.5Q343-720 360-720t28.5-11.5ZM600-720q17 0 28.5-11.5T640-760q0-17-11.5-28.5T600-800q-17 0-28.5 11.5T560-760q0 17 11.5 28.5T600-720Z"/></symbol>
+    <symbol id="i-favorite" viewBox="0 -960 960 960"><path d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z"/></symbol>
+    <symbol id="i-event" viewBox="0 -960 960 960"><path d="M509-269q-29-29-29-71t29-71q29-29 71-29t71 29q29 29 29 71t-29 71q-29 29-71 29t-71-29ZM200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"/></symbol>
+    <symbol id="i-notifications_active" viewBox="0 -960 960 960"><path d="M80-560q0-100 44.5-183.5T244-882l47 64q-60 44-95.5 111T160-560H80Zm720 0q0-80-35.5-147T669-818l47-64q75 55 119.5 138.5T880-560h-80ZM160-200v-80h80v-280q0-83 50-147.5T420-792v-28q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v28q80 20 130 84.5T720-560v280h80v80H160Zm320-300Zm0 420q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM320-280h320v-280q0-66-47-113t-113-47q-66 0-113 47t-47 113v280Z"/></symbol>
+    <symbol id="i-auto_awesome" viewBox="0 -960 960 960"><path d="m760-600-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110Zm0 560-50-110-110-50 110-50 50-110 50 110 110 50-110 50-50 110ZM360-160 260-380 40-480l220-100 100-220 100 220 220 100-220 100-100 220Zm0-194 40-86 86-40-86-40-40-86-40 86-86 40 86 40 40 86Zm0-126Z"/></symbol>
+    <symbol id="i-palette" viewBox="0 -960 960 960"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-177 23q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Zm120-160q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Zm200 0q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Zm120 160q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z"/></symbol>
+    <symbol id="i-expand_more" viewBox="0 -960 960 960"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"/></symbol>
+    <symbol id="i-forum" viewBox="0 -960 960 960"><path d="M880-80 720-240H320q-33 0-56.5-23.5T240-320v-40h440q33 0 56.5-23.5T760-440v-280h40q33 0 56.5 23.5T880-640v560ZM160-473l47-47h393v-280H160v327ZM80-280v-520q0-33 23.5-56.5T160-880h440q33 0 56.5 23.5T680-800v280q0 33-23.5 56.5T600-440H240L80-280Zm80-240v-280 280Z"/></symbol>
+    <symbol id="i-local_cafe" viewBox="0 -960 960 960"><path d="M160-120v-80h640v80H160Zm160-160q-66 0-113-47t-47-113v-400h640q33 0 56.5 23.5T880-760v120q0 33-23.5 56.5T800-560h-80v120q0 66-47 113t-113 47H320Zm0-80h240q33 0 56.5-23.5T640-440v-320H240v320q0 33 23.5 56.5T320-360Zm400-280h80v-120h-80v120ZM320-360h-80 400-320Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand">
+        <img src="assets/icon-96.png" alt="" width="38" height="38" />
+        <span class="name">Prendda</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="sec" href="#tour">App tour</a>
+        <a class="sec" href="#features">Features</a>
+        <a class="sec" href="#questions">Questions</a>
+        <a href="privacy/">Privacy Policy</a>
+        <a href="mailto:zbcdevo@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <svg class="twine" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 24 C150 6 260 14 420 28 S760 40 900 22 S1100 10 1200 26"/></svg>
+      <div class="container hero-grid">
+        <div>
+          <div class="pill"><span class="pulse"></span> Coming soon to Android</div>
+          <h1>Wishlists for the <span class="hl">people you love</span></h1>
+          <p class="lead">Remember the perfect gift idea when it matters. Prendda keeps your own wishlist and your gift plans for family and friends in one place, with occasions, budgets and gentle reminders.</p>
+          <div class="btn-group">
+            <a class="btn primary" href="#tour"><svg class="i" aria-hidden="true"><use href="#i-photo_library"/></svg> See the app</a>
+            <a class="btn secondary" href="https://github.com/zbcdevo/prendda-page/issues/new/choose" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-feedback"/></svg> Report an issue / suggestion</a>
+          </div>
+          <ul class="chips">
+            <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg> Your lists stay on your phone</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-wifi_off"/></svg> Works offline</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-security"/></svg> No ads, no tracking</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-translate"/></svg> English and Português</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="assets/screens/01-gifts-480.webp" srcset="assets/screens/01-gifts-480.webp 480w, assets/screens/01-gifts.webp 900w" sizes="(max-width: 600px) 68vw, 310px" width="900" height="1600" alt="Prendda's Gifts screen: Nora's birthday in 12 days and Theo's housewarming in 25 days, above a list of people." fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tour">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow">App tour</p>
+          <h2>See Prendda in action</h2>
+          <p>From the first idea to the last ribbon.</p>
+        </div>
+      </div>
+      <div class="carousel reveal" role="group" aria-roledescription="carousel" aria-label="Prendda app screenshots">
+        <div class="track" id="track" tabindex="0" role="group" aria-label="Screenshots, use the arrow keys to browse">
+          <div class="slide" data-cap="Everyone you gift, and what comes next"><img src="assets/screens/01-gifts-480.webp" srcset="assets/screens/01-gifts-480.webp 480w, assets/screens/01-gifts.webp 900w" sizes="(max-width: 600px) 74vw, 300px" width="900" height="1600" loading="lazy" alt="The Gifts screen with upcoming occasions and a list of people with their budgets." /></div>
+          <div class="slide" data-cap="Ideas, prices and a budget for each occasion"><img src="assets/screens/02-gift-list-480.webp" srcset="assets/screens/02-gift-list-480.webp 480w, assets/screens/02-gift-list.webp 900w" sizes="(max-width: 600px) 74vw, 300px" width="900" height="1600" loading="lazy" alt="Nora's birthday list: $62 of $150 spent, with a watercolor set and a sketchbook already purchased." /></div>
+          <div class="slide" data-cap="Gift ideas when you are stuck"><img src="assets/screens/03-ideas-480.webp" srcset="assets/screens/03-ideas-480.webp 480w, assets/screens/03-ideas.webp 900w" sizes="(max-width: 600px) 74vw, 300px" width="900" height="1600" loading="lazy" alt="The Ideas screen with filters by occasion, person, budget and tags, above handmade gift ideas." /></div>
+          <div class="slide" data-cap="Start a list in a few taps"><img src="assets/screens/04-gift-someone-480.webp" srcset="assets/screens/04-gift-someone-480.webp 480w, assets/screens/04-gift-someone.webp 900w" sizes="(max-width: 600px) 74vw, 300px" width="900" height="1600" loading="lazy" alt="The Gift someone form with a choice of people and occasions." /></div>
+          <div class="slide" data-cap="All the occasions of one person"><img src="assets/screens/05-person-480.webp" srcset="assets/screens/05-person-480.webp 480w, assets/screens/05-person.webp 900w" sizes="(max-width: 600px) 74vw, 300px" width="900" height="1600" loading="lazy" alt="Nora's page with lists for a birthday, Christmas and a graduation." /></div>
+          <div class="slide" data-cap="Your own wishlists"><img src="assets/screens/06-my-list-480.webp" srcset="assets/screens/06-my-list-480.webp 480w, assets/screens/06-my-list.webp 900w" sizes="(max-width: 600px) 74vw, 300px" width="900" height="1600" loading="lazy" alt="The My list screen with four wishlists and how much of each has been received." /></div>
+          <div class="slide" data-cap="Where the budget goes"><img src="assets/screens/07-summary-480.webp" srcset="assets/screens/07-summary-480.webp 480w, assets/screens/07-summary.webp 900w" sizes="(max-width: 600px) 74vw, 300px" width="900" height="1600" loading="lazy" alt="The Summary screen with a bar for the spending on each person." /></div>
+          <div class="slide" data-cap="A look for the season"><img src="assets/screens/08-seasonal-look-480.webp" srcset="assets/screens/08-seasonal-look-480.webp 480w, assets/screens/08-seasonal-look.webp 900w" sizes="(max-width: 600px) 74vw, 300px" width="900" height="1600" loading="lazy" alt="The Gifts screen with its Christmas look: a garland with red and gold ornaments." /></div>
+        </div>
+        <div class="car-ui">
+          <button class="car-btn" id="prev" type="button" aria-label="Previous screenshot"><svg class="i" aria-hidden="true"><use href="#i-chevron_left"/></svg></button>
+          <div class="dots" id="dots" role="group" aria-label="Choose screenshot"></div>
+          <button class="car-btn" id="next" type="button" aria-label="Next screenshot"><svg class="i" aria-hidden="true"><use href="#i-chevron_right"/></svg></button>
+        </div>
+        <p class="car-caption" id="caption" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="block" id="audience">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow">Made for gift givers</p>
+          <h2>For every kind of thoughtful</h2>
+          <p>Whether you plan months ahead or remember the night before.</p>
+        </div>
+        <div class="grid g3">
+          <div class="card hov reveal"><span class="icon"><svg class="i" aria-hidden="true"><use href="#i-family_restroom"/></svg></span><h3>Big families</h3><p>Everyone gets their own page, with each birthday and holiday in it.</p></div>
+          <div class="card hov reveal"><span class="icon"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg></span><h3>Idea collectors</h3><p>Heard "I'd love one of those" in June? Write it down, and find it in December.</p></div>
+          <div class="card hov reveal"><span class="icon"><svg class="i" aria-hidden="true"><use href="#i-savings"/></svg></span><h3>Budget keepers</h3><p>Set a budget for a list and see what you've spent and what's left.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow">Features</p>
+          <h2>Everything for the next gift</h2>
+          <p>Simple to start, with the details there when you want them.</p>
+        </div>
+        <div class="grid">
+          <div class="card hov reveal"><span class="icon warm"><svg class="i" aria-hidden="true"><use href="#i-redeem"/></svg></span><h3>Gifts by person</h3><p>Keep ideas for each person and occasion, with prices, links, notes and a status from idea to purchased.</p></div>
+          <div class="card hov reveal"><span class="icon warm"><svg class="i" aria-hidden="true"><use href="#i-favorite"/></svg></span><h3>Your own wishlist</h3><p>Save what you'd love to receive, and send it to family and friends as a simple message.</p></div>
+          <div class="card hov reveal"><span class="icon warm"><svg class="i" aria-hidden="true"><use href="#i-event"/></svg></span><h3>What's coming up</h3><p>See the next birthdays and holidays at a glance. Yearly dates come back by themselves.</p></div>
+          <div class="card hov reveal"><span class="icon warm"><svg class="i" aria-hidden="true"><use href="#i-notifications_active"/></svg></span><h3>Reminders in time</h3><p>Turn on reminders and choose how many days before an occasion your phone tells you.</p></div>
+          <div class="card hov reveal"><span class="icon warm"><svg class="i" aria-hidden="true"><use href="#i-savings"/></svg></span><h3>Budgets that add up</h3><p>Follow the spending for every list, every person and all your gifts together.</p></div>
+          <div class="card hov reveal"><span class="icon warm"><svg class="i" aria-hidden="true"><use href="#i-auto_awesome"/></svg></span><h3>Gift ideas inside</h3><p>Stuck? Browse ideas by occasion, person and budget, many of them handmade or local.</p></div>
+          <div class="card hov reveal"><span class="icon warm"><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg></span><h3>Dressed for the season</h3><p>The app changes its look near Christmas, Easter, Valentine's Day and other special days.</p></div>
+          <div class="card hov reveal"><span class="icon warm"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Private by design</h3><p>No ads, no analytics, no tracking. Your lists live on your phone and nowhere else.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="questions">
+      <div class="container">
+        <div class="head reveal">
+          <p class="eyebrow">Questions</p>
+          <h2>Good to know</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary>When can I get Prendda? <svg class="i" aria-hidden="true"><use href="#i-expand_more"/></svg></summary><p>Prendda is being tested before its first release on Google Play. The download link will be on this page as soon as it's out.</p></details>
+          <details><summary>Who can see my lists? <svg class="i" aria-hidden="true"><use href="#i-expand_more"/></svg></summary><p>Only you. The people you plan gifts for never see your ideas, and Prendda doesn't send your lists anywhere. You can choose to share your own wishlist as a message.</p></details>
+          <details><summary>What happens if I change phones? <svg class="i" aria-hidden="true"><use href="#i-expand_more"/></svg></summary><p>For now, your lists are kept only on the phone where you made them. If you remove the app or lose the phone, they go with it.</p></details>
+          <details><summary>Does it work without internet? <svg class="i" aria-hidden="true"><use href="#i-expand_more"/></svg></summary><p>Yes. Everything works offline. Only opening a gift's link needs a connection, because it opens in your browser.</p></details>
+          <details><summary>Which languages does it speak? <svg class="i" aria-hidden="true"><use href="#i-expand_more"/></svg></summary><p>English and Brazilian Portuguese.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="feedback">
+      <div class="container">
+        <div class="card callout reveal">
+          <p class="eyebrow">Help shape Prendda</p>
+          <h2>What would make gifting easier?</h2>
+          <p>Tell us what you'd like to see, or what isn't working. Every message is read by a real person.</p>
+          <div class="btn-group">
+            <a class="btn primary" href="mailto:zbcdevo@gmail.com?subject=Prendda"><svg class="i" aria-hidden="true"><use href="#i-forum"/></svg> Send us an email</a>
+          </div>
+          <p class="small">Prefer GitHub? <a href="https://github.com/zbcdevo/prendda-page/issues/new/choose" target="_blank" rel="noopener">Open an issue</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="support">
+      <div class="container">
+        <div class="card callout support reveal">
+          <p class="eyebrow">Support Zabba Labs</p>
+          <h2>Like what we're making?</h2>
+          <p>Prendda is made by Zabba Labs, a small indie studio. If you'd like to chip in, you can buy us a coffee. Totally optional, always appreciated.</p>
+          <div class="btn-group">
+            <a class="btn bmc" href="https://buymeacoffee.com/zabbalabs" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-local_cafe"/></svg> Buy us a coffee</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <a href="/">Prendda</a> · <a href="https://zabbalabs.com" target="_blank" rel="noopener">Zabba Labs</a> · since 2026 · All rights reserved.<br />
+      <a href="privacy/">Privacy Policy</a> · <a href="pt-br/privacy/" hreflang="pt-BR" lang="pt-BR">Política de Privacidade</a> · <a href="mailto:zbcdevo@gmail.com">Contact Us</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Reveal on scroll */
+    var reveals = $$('.reveal');
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else { reveals.forEach(function (el) { el.classList.add('in'); }); }
+
+    /* Carousel */
+    var track = $('#track'), slides = $$('.slide', track), dotsEl = $('#dots'), cap = $('#caption'), cur = 0;
+    slides.forEach(function (s, i) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'dot';
+      d.setAttribute('aria-label', 'Show screenshot ' + (i + 1) + ': ' + s.dataset.cap);
+      d.addEventListener('click', function () { go(i); });
+      dotsEl.appendChild(d);
+    });
+    var dots = $$('.dot', dotsEl);
+    function setCur(i) {
+      cur = i;
+      cap.textContent = slides[i].dataset.cap + ' (' + (i + 1) + '\u00a0of\u00a0' + slides.length + ')';
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var s = slides[i];
+      track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    var raf;
+    track.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+        slides.forEach(function (s, i) { var d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+        if (best !== cur) setCur(best);
+      });
+    }, { passive: true });
+    $('#prev').addEventListener('click', function () { go(cur - 1); });
+    $('#next').addEventListener('click', function () { go(cur + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    setCur(0);
+  })();
+  </script>
+</body>
+</html>
